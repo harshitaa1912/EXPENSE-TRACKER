@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Monthly Expense Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button onclick="logout()">🚪 Logout</button>
+    <button onclick="toggleDark()">🌙 Toggle Dark Mode</button>
+    <div class="box" id="authBox">
+  <h3>Login / Register</h3>
+  <input type="email" id="email" placeholder="Email">
+  <input type="password" id="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+  <button onclick="register()">Register</button>
+</div>
+
+  <div class="container">
+    <h1>💸 Monthly Expense & Savings Manager</h1>
+
+    <div class="box">
+      <h3>Set Monthly Income</h3>
+      <input type="number" id="income" placeholder="Enter income">
+      <button onclick="setIncome()">Save Income</button>
+    </div>
+    <div class="box">
+  <h3>Monthly Savings Goal</h3>
+  <input type="number" id="savingGoal" placeholder="Enter saving goal ₹">
+  <button onclick="setSavingGoal()">Save Goal</button>
+  <p>Saved: ₹<span id="savedAmount">0</span></p>
+  <progress id="savingProgress" value="0" max="100"></progress>
+</div>
+
+    <div class="box">
+      <h3>Add Expense</h3>
+      <input type="text" id="title" placeholder="Expense name">
+      <input type="number" id="amount" placeholder="Amount">
+      <select id="category">
+        <option>Food</option>
+        <option>Travel</option>
+        <option>College</option>
+        <option>Entertainment</option>
+        <option>Emergency</option>
+        <option>Others</option>
+      </select>
+      <button onclick="addExpense()">Add Expense</button>
+    </div>
+
+    <div class="box">
+      <h3>Summary</h3>
+      <p>Total Income: ₹<span id="showIncome">0</span></p>
+      <p>Total Spent: ₹<span id="totalExpense">0</span></p>
+      <p>Remaining: ₹<span id="remaining">0</span></p>
+    </div>
+
+    <div class="box">
+      <h3>Expense History</h3>
+      <ul id="expenseList"></ul>
+    </div>
+  </div>
+
+  <script type="module" src="firebase.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
